@@ -75,7 +75,7 @@ A collection of small Python programs built to solve practical, real-world probl
 * Random module
 * Boolean flag to control the game
 * Use try/except to handle invalid input
-* Keep trap of User input
+* Keep track of User input
 * Use f-string to format output
 * While loops
 * Nested loops
