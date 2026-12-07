@@ -1,5 +1,5 @@
 # Create a bank account holder simulator
-
+import math
 # Set flag variable to control the user logging activity
 user_logging = False
 correct_pin = 1234
@@ -8,6 +8,7 @@ tries = 3
 # Create initial value menu
 # create an empty list to store transaction history
 current_balance = 0
+CENTS_PER_DOLLAR = 100
 transaction_history = []
 
 print("Welcome to Village Bank!")
@@ -76,13 +77,22 @@ while user_logging:
                 print("Invalid input! Numbers only.\n")
                 continue
 
-            if deposit <= 0:
+            if not math.isfinite(deposit):
+                print("Please enter a valid dollar amount, such as 12.34\n")
+
+            elif deposit <= 0:
                 print("Deposit amount must be greater than $0.\n")
+            elif deposit != round(deposit, 2):
+                print("Please enter an amount in whole cents, such as 12.34.\n")
+            
             else:
-                current_balance += deposit
-                transaction_history.append(f"Deposit: ${deposit:.2f} | Balance: ${current_balance:.2f}")
-                print(f"Deposit: ${deposit:.2f} | Balance: ${current_balance:.2f}\n")              
-                                
+                deposit_in_cents = round(deposit * CENTS_PER_DOLLAR)
+                current_balance += deposit_in_cents
+                balance_in_dollars = current_balance / CENTS_PER_DOLLAR 
+
+                transaction_history.append(f"Deposit: ${deposit:.2f} | Balance: ${balance_in_dollars:.2f}")
+                print(f"Deposit: ${deposit:.2f} | Balance: ${balance_in_dollars:.2f}\n")              
+                                   
         elif choice == 2:
             try:
                 withdrawal = float(input("Please enter your withdrawal amount: "))
@@ -90,17 +100,27 @@ while user_logging:
                 print("Invalid input! Numbers only.\n")
                 continue
 
-            if withdrawal <= 0:
+            if not math.isfinite(withdrawal):
+                print("Please enter a valid dollar amount, such as 12.34\n")
+            
+            elif withdrawal <= 0:
                 print("Withdrawal amount must be greater than $0.\n")
-            elif withdrawal > current_balance:
-                print(f"Insufficient funds! -- Balance: ${current_balance:.2f}\n")
-            else:
-                current_balance -= withdrawal
-                transaction_history.append(f"Withdraw: ${withdrawal:.2f} | Balance: ${current_balance:.2f}")
-                print(f"Withdraw: ${withdrawal:.2f} | Balance: ${current_balance:.2f}\n")
+            elif withdrawal != round(withdrawal, 2):
+                print("Please enter an amount in whole cents, such as 12.34.\n")
+            
+            else : 
+                withdrawal_in_cents = round( withdrawal * CENTS_PER_DOLLAR)
+                
+                if withdrawal_in_cents > current_balance:
+                    print(f"Insufficient funds! -- Balance: ${current_balance / CENTS_PER_DOLLAR:.2f}\n")
+                else:
+                    current_balance -= withdrawal_in_cents
+                    balance_in_dollars = current_balance / CENTS_PER_DOLLAR
+                    transaction_history.append(f"Withdraw: ${withdrawal:.2f} | Balance: ${balance_in_dollars:.2f}")
+                    print(f"Withdraw: ${withdrawal:.2f} | Balance: ${balance_in_dollars:.2f}\n")
                                   
         elif choice == 3:
-            print(f"Your current balance is ${current_balance:.2f}\n")
+            print(f"Your current balance is ${current_balance / CENTS_PER_DOLLAR:.2f}\n")
 
         elif choice == 4:
             if len(transaction_history) == 0:
@@ -113,7 +133,7 @@ while user_logging:
             
         elif choice == 5:
             print("Goodbye!\n")
-            print(f"Your final balance is ${current_balance:.2f}")
+            print(f"Your final balance is ${current_balance / CENTS_PER_DOLLAR:.2f}")
             print(f"You have made {len(transaction_history)} transactions.\n")
             user_logging = False
 
