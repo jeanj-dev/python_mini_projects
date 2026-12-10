@@ -71,53 +71,65 @@ while user_logging:
         
         # Ensure users enter only numbers
         if choice == 1:
-            try:
-                deposit = float(input("Please enter your deposit amount: "))
-            except ValueError:
-                print("Invalid input! Numbers only.\n")
-                continue
+            while True:
+                try:
+                    deposit = float(input("Please enter your deposit amount: "))
+                except ValueError:
+                    print("Invalid input! Numbers only.\n")
+                    continue
 
-            if not math.isfinite(deposit):
-                print("Please enter a valid dollar amount, such as 12.34\n")
+                if not math.isfinite(deposit):
+                    print("Please enter a valid dollar amount deposit, such as 12.34.\n")
 
-            elif deposit <= 0:
-                print("Deposit amount must be greater than $0.\n")
-            elif deposit != round(deposit, 2):
-                print("Please enter an amount in whole cents, such as 12.34.\n")
+                elif deposit <= 0:
+                    print("Deposit amount must be greater than $0.\n")
+                elif deposit != round(deposit, 2):
+                    print("Please enter an amount in whole cents, such as 12.34.\n")
             
-            else:
-                deposit_in_cents = round(deposit * CENTS_PER_DOLLAR)
-                current_balance += deposit_in_cents
-                balance_in_dollars = current_balance / CENTS_PER_DOLLAR 
+                else:
+                    deposit_in_cents = round(deposit * CENTS_PER_DOLLAR)
+                    current_balance += deposit_in_cents
+                    balance_in_dollars = current_balance / CENTS_PER_DOLLAR
 
-                transaction_history.append(f"Deposit: ${deposit:.2f} | Balance: ${balance_in_dollars:.2f}")
-                print(f"Deposit: ${deposit:.2f} | Balance: ${balance_in_dollars:.2f}\n")              
+                    transaction_history.append(f"Deposit: ${deposit:.2f} | Balance: ${balance_in_dollars:.2f}")
+                    print(f"Deposit: ${deposit:.2f} | Balance: ${balance_in_dollars:.2f}\n")
+
+                    break
                                    
         elif choice == 2:
-            try:
-                withdrawal = float(input("Please enter your withdrawal amount: "))
-            except ValueError:
-                print("Invalid input! Numbers only.\n")
+
+            # Return to the menu when there are no funds to withdraw.
+            if current_balance == 0:
+                print("You have insufficient funds!")
                 continue
 
-            if not math.isfinite(withdrawal):
-                print("Please enter a valid dollar amount, such as 12.34\n")
+            while True:
+                try:
+                    withdrawal = float(input("Please enter your withdrawal amount: "))
+                except ValueError:
+                    print("Invalid input! Numbers only.\n")
+                    continue
+
+                if not math.isfinite(withdrawal):
+                    print("Please enter a valid dollar amount withdrawal, such as 12.34.\n")
             
-            elif withdrawal <= 0:
-                print("Withdrawal amount must be greater than $0.\n")
-            elif withdrawal != round(withdrawal, 2):
-                print("Please enter an amount in whole cents, such as 12.34.\n")
+                elif withdrawal <= 0:
+                    print("Withdrawal amount must be greater than $0.\n")
+                elif withdrawal != round(withdrawal, 2):
+                    print("Please enter an amount in whole cents, such as 12.34.\n")
             
-            else : 
-                withdrawal_in_cents = round( withdrawal * CENTS_PER_DOLLAR)
-                
-                if withdrawal_in_cents > current_balance:
-                    print(f"Insufficient funds! -- Balance: ${current_balance / CENTS_PER_DOLLAR:.2f}\n")
                 else:
-                    current_balance -= withdrawal_in_cents
-                    balance_in_dollars = current_balance / CENTS_PER_DOLLAR
-                    transaction_history.append(f"Withdraw: ${withdrawal:.2f} | Balance: ${balance_in_dollars:.2f}")
-                    print(f"Withdraw: ${withdrawal:.2f} | Balance: ${balance_in_dollars:.2f}\n")
+                    withdrawal_in_cents = round( withdrawal * CENTS_PER_DOLLAR)
+
+                    if withdrawal_in_cents > current_balance:
+                        print(f"Insufficient funds! -- Balance: ${current_balance / CENTS_PER_DOLLAR:.2f}\n")
+                    else:
+                        current_balance -= withdrawal_in_cents
+                        balance_in_dollars = current_balance / CENTS_PER_DOLLAR
+                        transaction_history.append(f"Withdraw: ${withdrawal:.2f} | Balance: ${balance_in_dollars:.2f}")
+                        print(f"Withdraw: ${withdrawal:.2f} | Balance: ${balance_in_dollars:.2f}\n")
+
+                        break
                                   
         elif choice == 3:
             print(f"Your current balance is ${current_balance / CENTS_PER_DOLLAR:.2f}\n")
