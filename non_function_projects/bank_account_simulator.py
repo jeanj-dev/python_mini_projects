@@ -71,20 +71,26 @@ while user_logging:
         
         # Ensure users enter only numbers
         if choice == 1:
+
             while True:
-                try:
-                    deposit = float(input("Please enter your deposit amount: "))
-                except ValueError:
-                    print("Invalid input! Numbers only.\n")
-                    continue
+                deposit = input("Please enter your deposit amount (enter 'c' to cancel): ").strip().lower()
+                if deposit == "c":
+                    break
+
+                else:
+                    try:
+                        deposit = float(deposit)
+                    except ValueError:
+                        print("Invalid input! Numbers only.\n")
+                        continue
 
                 if not math.isfinite(deposit):
-                    print("Please enter a valid dollar amount deposit, such as 12.34.\n")
+                    print("Please enter a valid dollar amount deposit, such as 19.87.\n")
 
                 elif deposit <= 0:
                     print("Deposit amount must be greater than $0.\n")
                 elif deposit != round(deposit, 2):
-                    print("Please enter an amount in whole cents, such as 12.34.\n")
+                    print("Please enter an amount in whole cents, such as 19.87.\n")
             
                 else:
                     deposit_in_cents = round(deposit * CENTS_PER_DOLLAR)
@@ -104,19 +110,24 @@ while user_logging:
                 continue
 
             while True:
-                try:
-                    withdrawal = float(input("Please enter your withdrawal amount: "))
-                except ValueError:
-                    print("Invalid input! Numbers only.\n")
-                    continue
+                withdrawal = input("Please enter your withdrawal amount (enter 'c' to cancel): ").strip().lower()
+                if withdrawal == "c":
+                    break
+
+                else:
+                    try:
+                        withdrawal = float(withdrawal)
+                    except ValueError:
+                        print("Invalid input! Numbers only.\n")
+                        continue
 
                 if not math.isfinite(withdrawal):
-                    print("Please enter a valid dollar amount withdrawal, such as 12.34.\n")
+                    print("Please enter a valid dollar amount withdrawal, such as 19.87.\n")
             
                 elif withdrawal <= 0:
                     print("Withdrawal amount must be greater than $0.\n")
                 elif withdrawal != round(withdrawal, 2):
-                    print("Please enter an amount in whole cents, such as 12.34.\n")
+                    print("Please enter an amount in whole cents, such as 19.87.\n")
             
                 else:
                     withdrawal_in_cents = round( withdrawal * CENTS_PER_DOLLAR)
