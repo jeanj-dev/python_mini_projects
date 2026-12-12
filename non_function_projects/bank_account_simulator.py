@@ -77,12 +77,11 @@ while user_logging:
                 if deposit == "c":
                     break
 
-                else:
-                    try:
-                        deposit = float(deposit)
-                    except ValueError:
-                        print("Invalid input! Numbers only.\n")
-                        continue
+                try:
+                    deposit = float(deposit)
+                except ValueError:
+                    print("Invalid input! Numbers only.\n")
+                    continue
 
                 if not math.isfinite(deposit):
                     print("Please enter a valid dollar amount deposit, such as 19.87.\n")
@@ -114,12 +113,11 @@ while user_logging:
                 if withdrawal == "c":
                     break
 
-                else:
-                    try:
-                        withdrawal = float(withdrawal)
-                    except ValueError:
-                        print("Invalid input! Numbers only.\n")
-                        continue
+                try:
+                    withdrawal = float(withdrawal)
+                except ValueError:
+                    print("Invalid input! Numbers only.\n")
+                    continue
 
                 if not math.isfinite(withdrawal):
                     print("Please enter a valid dollar amount withdrawal, such as 19.87.\n")
