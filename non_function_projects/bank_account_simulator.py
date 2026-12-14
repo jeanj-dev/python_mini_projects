@@ -15,10 +15,10 @@ print("Welcome to Village Bank!")
 # Reject names that are empty after removing surrounding spaces.
 while True:
     account_holder = input("Please, enter your name: ").strip()
-    if account_holder != "":
+    if account_holder.replace(" ", "").isalpha():
         break
 
-    print("Name cannot be empty.")
+    print("Please enter a name using only letters and spaces.")
 
 print(f"Hello {account_holder.title()}!")
 
@@ -191,7 +191,10 @@ while user_logging:
                 "Your final balance is "
                 f"${current_balance / CENTS_PER_DOLLAR:.2f}"
             )
-            print(f"You have made {len(transaction_history)} transactions.\n")
+            print(
+                f"You have made {len(transaction_history)} "
+                f"transaction{'s' if len(transaction_history) != 1 else ''}.\n"
+            )
             user_logging = False
 
 # Show the final history only if the user completed a transaction.

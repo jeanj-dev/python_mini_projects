@@ -8,10 +8,10 @@ def get_valid_name():
     """Prompt for the account holder's name and return a nonempty string."""
     while True:
         account_holder = input("Please, enter your name: ").strip()
-        if account_holder != "":
+        if account_holder.replace(" ", "").isalpha():
             return account_holder
 
-        print("Name cannot be empty.")
+        print("Name cannot be empty or a digit.")
 
 
 def verify_pin(tries, correct_pin_number):
